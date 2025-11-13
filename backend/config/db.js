@@ -14,7 +14,9 @@ const connection = new Sequelize(process.env.CONNECTION_STRING,{
         console.log("Supabase Connected");        
     })
 
-    await connection.sync()
+    // await connection.sync({alter:true})
+    
+    
 
 
    } catch (error) {

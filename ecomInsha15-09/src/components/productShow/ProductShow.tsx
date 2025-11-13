@@ -6,7 +6,7 @@ import { allProduct } from "@/api/product";
 const Products = async () => {
   const products = await allProduct();
 
-  console.log("products:", products); // ab yaha array aana chahiye
+  // console.log("products:", products); // ab yaha array aana chahiye
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 p-6">

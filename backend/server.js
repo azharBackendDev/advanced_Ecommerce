@@ -3,22 +3,26 @@ dotenv.config();
 import { app } from './app.js';
 import {router as adminRouter} from './router/admin.router.js';
 import { router as userRouter } from './router/user.router.js';
+import {router as authRouter} from './router/auth.router.js'
 import cors from "cors";
 
 
 
 app.use(cors({
-  origin:["http://localhost:5500","http://localhost:3000"],
+  origin:["http://localhost:5500",process.env.FRONTEND_URL],
   credentials:true,
 }))
 
 
 app.get('/', async(request,response)=>{
-   res.send("hello welcome to E-commerce App");   
+  
+  response.get('Welcome Back');
+
 })
 
 app.use('/admin',adminRouter);
 app.use('/user',userRouter);
+app.use('/api/auth',authRouter)
 
 
 

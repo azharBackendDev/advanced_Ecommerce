@@ -3,8 +3,10 @@ import { SubCatagories } from "../model/subCatagory.model.js";
 import { Products, ProductSpecification } from "../model/product.model.js";
 import { supabase } from "../config/supabase.config.js";
 import {connection} from "../config/db.js"
-import {  Op } from "sequelize";
 import { v4 as uuidv4 } from "uuid";
+import  Orders  from "../model/orders.model.js";
+import  User  from "../model/user.model.js";
+import Addresses from "../model/addresses.model.js";
 
 const addSubcatagory = async (req, res) => {
   try {
@@ -104,6 +106,7 @@ const uploadProduct = async (req, res) => {
     // ✅ Create product
     const newProduct = await Products.create(
       {
+        id:uuidv4(),
         title,
         brand,
         name,
@@ -144,17 +147,22 @@ const uploadProduct = async (req, res) => {
   }
 };
 
+const getOrders = async (req,res)=>{
+    const data = await User.findOne({
+      
+      where:{status:"Pending"}    
+    })
 
-
-
-
-
-
-
-
+    if(getOrders.length === 0){
+      res.status(404).json({message:"No orders found"})
+    }
+  
+    res.send(data)
+}
 
 export {
   addCatagory,
   addSubcatagory,
   uploadProduct,
+  getOrders
 };

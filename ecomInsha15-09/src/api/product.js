@@ -20,6 +20,7 @@ export const allProduct = async () => {
   
 export const getProductById = async (id) => {
   try {
+    
     const res = await fetch(`http://localhost:8080/user/get-product-byid/${id}`, {
       method: "GET",
       headers: {
